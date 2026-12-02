@@ -141,10 +141,10 @@ const CARTELA_BANDA_IDS = new Set(['fita', 'jornal', 'terminal', 'alerta', 'plac
                                     'sombra_longa', 'neon', 'balao', 'filete', 'adesivo']);
 
 const PORTED = {
-  captions: new Set(['karaoke', 'simples', 'serifada', 'classica', 'scatter', 'stacked',
+  captions: new Set(['karaoke', 'simples', 'fina', 'serifada', 'classica', 'scatter', 'stacked',
                      'pop', 'popLinha', 'popBloco', 'revelar', 'editorial', 'dinamico',
                      ...PAL.map((p) => p[0])]),
-  headlines: new Set(['caixinha', 'noticia', '', 'outline', 'texto', 'card', 'realce', 'misto',
+  headlines: new Set(['caixinha', 'noticia', '', 'outline', 'texto', 'card', 'realce', 'misto', 'fina',
                       'bloco', 'etiqueta', 'manuscrito', 'gigante',
                       'relevo', 'grifo', 'contorno_duplo', 'tarjas', 'vidro',
                       ...CARTELAS.map((c) => c[0])]),
@@ -191,6 +191,41 @@ const EDIT_ELEMENTS = ['brollOverlay', 'animTexto', 'anim3d', 'explicativo',
  * mudou — continuam em `elements` (→ `questionBox`, `hook.style="noticia"`) —,
  * só a tela: escolher uma zera `headline`, e escolher uma headline as desliga. */
 const HEADLINE_ELEMENTS = ['caixinha', 'noticia'];
+
+/* O CARDÁPIO ENXUTO (2026-12-02, pedido do usuário: "simplificar headlines e
+ * legendas"). Eram 32 legendas e 35 headlines, muitas quase iguais. Ficam à
+ * vista 8 de cada; as de baixo SAEM DA TELA, não do produto: continuam
+ * portadas, o render continua sabendo desenhá-las e um projeto antigo que usa
+ * uma delas reabre com ela marcada (`visiveis` sempre mostra a escolha atual).
+ * Apagar o código quebraria o vídeo entregue que alguém reabrir amanhã.
+ * Para devolver uma à tela, tire o id daqui. Legenda privada nunca se esconde. */
+const OCULTOS = {
+  captions: new Set([
+    'progressivo', 'foco', 'focoBlur', 'contorno', 'neon',          // → karaoke
+    'marcador', 'marcadorDuplo', 'sublinhado', 'chapa', 'chips',    // → marcaTexto
+    'popLinha', 'popBloco', 'revelar', 'onda',                      // → pop
+    'scatter',                                                      // → stacked
+    'classica', 'barra', 'vidro',                                   // → simples
+    'manchete', 'cinema',                                           // → serifada
+    // (editorial e dinamico nunca estiveram na galeria — sem prévia — e seguem só pelo chat)
+    'rotativo', 'maquina', 'rolagem',
+  ]),
+  headlines: new Set([
+    'texto', 'contorno_duplo', 'relevo',                            // → outline
+    'grifo',                                                        // → realce
+    'bloco', 'vidro',                                               // → card
+    'fita', 'adesivo', 'filete',                                    // → tarjas
+    'jornal', 'alerta', 'placar', 'terminal', 'balao', 'neon', 'sombra_longa', // → notícia
+    'capa_blur', 'cortina', 'moldura', 'poster', 'ficha', 'contagem',
+    'knockout', 'meia_tela', 'aspas',                               // → capa
+    'etiqueta', 'gigante', 'manuscrito',
+  ]),
+};
+const visiveis = (group, opts, chosen) => {
+  const fora = OCULTOS[group];
+  return fora ? opts.filter((op) => op.priv || op.id === chosen || !fora.has(op.id)) : opts;
+};
+
 
 // Quadro de foco de câmera — substitui o "boneco" genérico (círculo+blob) nos
 // mocks de tipo de edição por um vocabulário de editor: cantos em L, ponto de
@@ -282,6 +317,7 @@ const STYLE_CATALOG = {
     {id: 'card', name: 'Cartão', hl: 'card'},
     {id: 'realce', name: 'Realce', hl: 'realce'},
     {id: 'misto', name: 'Misto', hl: 'misto'},
+    {id: 'fina', name: 'Fina', hl: 'fina'},
     {id: 'bloco', name: 'Bloco', hl: 'bloco'},
     {id: 'etiqueta', name: 'Etiqueta', hl: 'etiqueta'},
     {id: 'manuscrito', name: 'Manuscrito', hl: 'manuscrito'},
@@ -327,6 +363,7 @@ const STYLE_CATALOG = {
     {id: 'stacked', name: 'Empilhado', demo: 'stacked'},
     {id: 'scatter', name: 'Disperso', demo: 'scatter'},
     {id: 'simples', name: 'Simples', stat: 'simples'},
+    {id: 'fina', name: 'Fina', stat: 'fina'},
     {id: 'serifada', name: 'Serifada', stat: 'serifada'},
     {id: 'classica', name: 'Clássica', stat: 'classica'},
     {id: 'popBloco', name: 'Estouro (bloco)', demo: 'popBloco'},
@@ -865,6 +902,7 @@ const HL_FALLBACK = {
   card: { weights: [900, 900], cap: 82, safeW: 820, lh: 1.06, upper: true },
   realce: { weights: [900, 900], cap: 86, safeW: 830, lh: 1.04 },
   misto: { weights: [400, 900], cap: 98, safeW: 900, lh: 0.98 },
+  fina: { weights: [300, 300], cap: 104, safeW: 900, lh: 1.04 },
 };
 const hlStyle = (id) =>
   ((VARS && VARS.headlines) || {})[id] || HL_FALLBACK[id] || HL_FALLBACK.card;
@@ -1363,6 +1401,7 @@ function buildScatterDemo(host, ctx) {
  */
 const STATIC_VARIANTS = {
   simples: {family: "'Poppins',sans-serif", weight: 600, size: 82, maxWords: 3, lines: 1, sx: 0.9, sy: 0.9, tracking: -3, maxW: 860},
+  fina: {family: "'Poppins',sans-serif", weight: 300, size: 92, maxWords: 3, lines: 1, sx: 1, sy: 1, tracking: -1, maxW: 860},
   serifada: {family: "'Libre Baskerville',serif", weight: 700, size: 84, maxWords: 3, lines: 1, sx: 1, sy: 1, tracking: -1, maxW: 860},
   classica: {family: "'Inter',sans-serif", weight: 500, size: 52, maxWords: 14, lines: 2, sx: 1, sy: 1, tracking: 0, maxW: 840},
 };
@@ -1898,7 +1937,7 @@ function ctaMock(id, host, o) {
    o texto é desenhado CRU, branco e encostado no topo do quadro. Foi
    exatamente o sintoma dos estilos novos: "estáticas no topo". */
 const CAP_CSS = {
-  karaoke: 'karaoke.css', simples: 'static.css', serifada: 'static.css',
+  karaoke: 'karaoke.css', simples: 'static.css', fina: 'static.css', serifada: 'static.css',
   classica: 'static.css', stacked: 'stacked.css', scatter: 'scatter.css',
   pop: 'pop.css', popLinha: 'pop.css', popBloco: 'pop.css',
   revelar: 'revelar.css', editorial: 'editorial.css', dinamico: 'dinamico.css',
@@ -1994,6 +2033,7 @@ function hookAjuste(box, host, h, ctx) {
 const CAP_ANCHOR = {
   karaoke: { var: '--cap-bottom', base: 430, dir: +1, scale: 1 },
   simples: { var: '--cap-bottom', base: 430, dir: +1, scale: 1 },
+  fina: { var: '--cap-bottom', base: 430, dir: +1, scale: 1 },
   serifada: { var: '--cap-bottom', base: 430, dir: +1, scale: 1 },
   classica: { var: '--cap-bottom', base: 430, dir: +1, scale: 1 },
   stacked: { var: '--stk-offset-y', base: 0.156, dir: -1, scale: 1 / 1920 },
@@ -2235,7 +2275,8 @@ function montarLegendaViva(ov, id, texto, ctx) {
     const line = el('div', 'ave-cap-line', box);
     for (const word of words) el('span', '', line).textContent = word;
   } else {
-    const box = vestir(el('div', 'ave-cap-static', ov));
+    // a classe do estilo vai junto, como no render: é nela que a `fina` pega a sombra dela
+    const box = vestir(el('div', `ave-cap-static ${id}`, ov));
     box.style.setProperty('--cap-scale', sc);
     applyCapDy(box, id, v, st.capDy);
     if (v.size) box.style.setProperty('--cap-size', v.size);
@@ -2365,7 +2406,7 @@ function carregar() {
 /* As famílias que os cartões de legenda desenham SEM pedir (karaokê, empilhado,
    disperso, estáticas): o editor as traz no `<head>` do index.html. Mesma URL de
    lá, para a página que já tem a folha não ganhar uma segunda. */
-const FONTES_BASE = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,900&family=Playfair+Display:ital,wght@1,900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap';
+const FONTES_BASE = 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,900&family=Playfair+Display:ital,wght@1,900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap';
 const FOLHAS_RENDER = ['headline.css', 'pop.css', 'revelar.css', 'palavra.css', 'cartela.css'];
 const SCRIPTS_RENDER = ['pop.js', 'revelar.js', 'palavra.js', 'cartela.js'];
 
@@ -2539,7 +2580,7 @@ function montarPainel(host, o) {
     const elAtivo = formatoEl(s);
     const hlAtivo = headlineEl(s);
     grid.innerHTML = '';
-    for (const op of opts) {
+    for (const op of visiveis(group, opts, chosen)) {
       let off = PORTED[group] && !PORTED[group].has(op.id);
       let offMsg = 'ainda não disponível';
       if (group === 'edits' && EDIT_ELEMENTS.includes(op.id)) {
@@ -2866,6 +2907,7 @@ function instalarLocal() {
 instalarLocal();
 
 window.AVE_ESTILOS = {
+  OCULTOS, visiveis,
   // ambiente e carga
   configurar, contexto: ctxDe, carregar, pronto: carregar, garantirRecursos,
   variants: () => VARS, setVariants: (v) => { VARS = v; },

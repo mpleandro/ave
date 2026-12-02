@@ -62,6 +62,24 @@
       "blocoMedido": true,
       "ancora": "rodape"
     },
+    "fina": {
+      "_note": "Legenda FINA (2026-12-02): Poppins 300, um corpo acima da simples para a haste fina ainda ler no celular. Fonte fina some sobre vídeo — a sombra mais escura (static.css, .fina) é o que a segura, não enfeite.",
+      "animated": false,
+      "family": "Poppins",
+      "cssFamily": "'Poppins', sans-serif",
+      "gfont": "family=Poppins:wght@300",
+      "weight": 300,
+      "size": 92,
+      "maxWords": 3,
+      "lines": 1,
+      "sx": 1,
+      "sy": 1,
+      "tracking": -1,
+      "maxW": 860,
+      "bloco": 0.044,
+      "blocoMedido": true,
+      "ancora": "rodape"
+    },
     "serifada": {
       "animated": false,
       "family": "Libre Baskerville",
@@ -1306,6 +1324,25 @@
       },
       "gradient": null,
       "align": "center"
+    },
+    "fina": {
+      "weights": [
+        300,
+        300
+      ],
+      "cap": 104,
+      "safeW": 900,
+      "lh": 1.04,
+      "top": 300,
+      "upper": false,
+      "stroke": 0,
+      "usesAccent": false,
+      "paint": {
+        "lines": "main"
+      },
+      "gradient": null,
+      "align": "center",
+      "_note": "Headline FINA (2026-12-02): Poppins 300, sem caixa e sem contorno. Para fino com uma linha pesada no destaque já existe o misto. A sombra larga do headline.css é o mínimo para a letra fina ler sobre fundo médio."
     },
     "bloco": {
       "weights": [

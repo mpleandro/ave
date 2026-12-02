@@ -125,7 +125,7 @@ const {
   STYLE_CATALOG, PORTED, EDIT_ELEMENTS, HEADLINE_ELEMENTS, LAYERS, GROUP_TITLE, CTA_MODELOS,
   CAP_CSS, GANCHO_SEC, HOOK_LIM, ACCENT_USERS, HEADLINE_TEXT, CAP_BUILDERS,
   semMarcas, normHex, accentName, ensureFonts, liveCss,
-  defaultStyle, styleName, editOptions, headlineOptions,
+  defaultStyle, styleName, editOptions, headlineOptions, visiveis,
 } = ESTILOS;
 
 let capAnims = []; // step(nowSeconds) per visible caption demo
@@ -1343,8 +1343,11 @@ function renderSetup() {
   const radios = (host, group, chosen) => {
     // O radio de FORMATO junta os dois contratos de dado numa escolha só —
     // ver EDIT_ELEMENTS. Os outros grupos são o catálogo puro.
-    const opts = group === 'edits' ? editOptions()
+    const todas = group === 'edits' ? editOptions()
       : group === 'headlines' ? headlineOptions() : STYLE_CATALOG[group];
+    // o cardápio enxuto: some da tela o que está em OCULTOS (estilos.js),
+    // menos a escolha atual — projeto antigo reabre com o estilo dele marcado
+    const opts = visiveis(group, todas, chosen);
     const elAtivo = formatoEl();
     const hlAtivo = headlineEl();
     host.innerHTML = '';

@@ -1,4 +1,4 @@
-/* Legendas ESTÁTICAS: simples, serifada, classica.
+/* Legendas ESTÁTICAS: simples, fina, serifada, classica.
  *
  * Sem animação nenhuma — uma deixa substitui a anterior, e é só. O ritmo vem
  * da troca, não de movimento. Três estilos num arquivo porque eles diferem
@@ -54,3 +54,11 @@
  * fonte genérica sem ninguém perceber até assistir. Uma folha que descreve três
  * estilos e uma página que carrega um só é uma contradição que o CSS não
  * reclama sozinho. */
+
+/* FINA (Poppins 300): a haste fina perde para o vídeo onde a simples ainda
+   segura. A sombra é mais escura e mais próxima da letra — separa sem virar
+   contorno. */
+.ave-cap-static.fina .ave-cue {
+  text-shadow: 0 calc(2px * var(--cap-scale)) calc(10px * var(--cap-scale)) rgba(0, 0, 0, 0.75),
+    0 0 calc(28px * var(--cap-scale)) rgba(0, 0, 0, 0.35);
+}

@@ -56,7 +56,7 @@ ENV = {**os.environ, "HYPERFRAMES_SKIP_SKILLS": "1"}
 
 # Estilos que já existem de verdade. A aba Estilo oferece mais do que isto; um
 # pedido fora desta lista precisa falhar com nome, não renderizar outra coisa.
-PORTED_CAPTIONS = {"karaoke", "simples", "serifada", "classica", "scatter", "stacked",
+PORTED_CAPTIONS = {"karaoke", "simples", "fina", "serifada", "classica", "scatter", "stacked",
                    "pop", "popLinha", "popBloco", "revelar", "editorial", "dinamico"}
 # os dezenove do motor `palavra` (marcador…barra) são portados desde que o motor
 # existe — sem esta linha o portão os recusava, enquanto a aba e o compositor
@@ -75,7 +75,7 @@ try:
     PORTED_CAPTIONS |= _LP.ids()
 except Exception:   # noqa: BLE001 — pasta pessoal quebrada não derruba a Fase 2
     pass
-PORTED_HEADLINES = {"outline", "texto", "card", "realce", "misto",
+PORTED_HEADLINES = {"outline", "texto", "card", "realce", "misto", "fina",
                     "bloco", "etiqueta", "manuscrito", "gigante",
                     "relevo", "grifo", "contorno_duplo", "tarjas", "vidro"}
 
